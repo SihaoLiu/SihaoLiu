@@ -4,9 +4,9 @@ I'm a research scientist on [Song Han](https://hanlab.mit.edu/songhan)'s [Effici
 
 [Website](https://sihao.me/) &nbsp;&middot;&nbsp; [Publications](https://sihao.me/#publications) &nbsp;&middot;&nbsp; [CV](https://sihao.me/#cv) &nbsp;&middot;&nbsp; [Google Scholar](https://scholar.google.com/citations?user=0rzPGiYAAAAJ)
 
-<a href="https://sihao.me/#research"><img src="./assets/research.svg" width="100%" alt="Three ways I check a design: independent code review, GPU measurements, and hardware simulation."></a>
+<a href="https://sihao.me/#research"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/research.svg#still"><img src="./assets/research.svg" width="100%" alt="Three ways I check a design: independent code review, GPU measurements, and hardware simulation."></picture></a>
 
-**[Humanize](https://github.com/humanfia/humanize)** &nbsp; I created [the first version](https://github.com/PolyArch/humanize) so one agent writes code and another checks it against a shared plan.
+**[Humanize](https://github.com/humanfia/humanize)** &nbsp; I created [the first version](https://github.com/PolyArch/humanize) so one agent could check another's code against a shared plan.
 
 **[Kernel Design Agents](https://github.com/NVlabs/kda)** &nbsp; I contributed the Humanize infrastructure that [KDA](https://arxiv.org/abs/2612.38337) uses to write, time, and verify GPU kernels.
 
