@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 210" width="960" height="210" role="img" aria-labelledby="title desc">
+  <title id="title">Review, measure, simulate</title>
+  <desc id="desc">Two agents exchange a revision, a GPU kernel is timed, and a dataflow graph is mapped onto an accelerator.</desc>
+  <style>
+    svg { color: #514b43; --accent: #933f32; --tint: #f9f6ef; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #d1c9bb; --accent: #ec9f8b; --tint: #191d22; }
+    }
+    .ink { stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .guide { opacity: .36; stroke-width: 1.2; }
+    .accent { stroke: var(--accent); }
+    .signal { color: var(--accent); stroke: none; fill: currentColor; }
+    .paper { fill: var(--tint); }
+    .moving { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .moving { display: inline; }
+      .hand { animation: time 12s ease-in-out infinite; transform-origin: 551px 90px; }
+      .lanes { animation: execute 12s ease-in-out infinite; }
+      .route { animation: map 12s ease-in-out infinite; }
+      @keyframes time {
+        0%,43% { transform: rotate(0); }
+        51%,54% { transform: rotate(211deg); }
+        58%,60% { transform: rotate(307deg); }
+        65%,100% { transform: rotate(360deg); }
+      }
+      @keyframes execute { 0%,41%,55%,100% {opacity:.22} 44%,50% {opacity:.85} }
+      @keyframes map { 0%,69%,98%,100% {opacity:.4} 72%,90% {opacity:1} }
+    }
+  </style>
+  <defs>
+    <g id="cube" class="ink">
+      <path d="M0-36 36-18V18L0 36-36 18V-18Z" class="paper"/>
+      <path d="M-36-18 0-36 36-18 0 0Z" fill="currentColor" fill-opacity=".11"/>
+      <path d="M0 0 36-18V18L0 36Z" fill="currentColor" fill-opacity=".045"/>
+      <path d="M-24-24 12-6V30M-12-30 24-12V24M-24 24V-12L12-30M-12 30V-6L24-24M-36-6 0 12 36-6M-36 6 0 24 36 6" opacity=".68" stroke-width="1.3"/>
+    </g>
+    <path id="pins" d="M-35-46v-10m14 10v-10m14 10v-10m14 10v-10m14 10v-10m14 10v-10"/>
+    <path id="cells" d="M-31 0h13v13h-13zM-15 0h13v13h-13zM1 0h13v13H1zM17 0h13v13H17z"/>
+    <path id="tick" d="M0-34v5"/>
+    <g id="three"><use href="#tick"/><use href="#tick" transform="rotate(30)"/><use href="#tick" transform="rotate(60)"/></g>
+    <g id="fabric" class="ink">
+      <path d="M-91 0 0-40 91 0V6L0 46-91 6Z" class="paper"/>
+      <path d="M-91 0 0 40 91 0M0 40v6"/>
+      <path d="M-68-10 23 30M-45-20 46 20M-23-30 68 10M-68 10 23-30M-45 20 46-20M-23 30 68-10" stroke-width="1.3" opacity=".6"/>
+      <path d="M-91 0 0 40 91 0V6L0 46-91 6Z" fill="currentColor" fill-opacity=".12"/>
+    </g>
+    <circle id="junction" r="4.7" stroke="var(--accent)" stroke-width="1.8" class="paper"/>
+    <g id="bead" class="signal">
+      <circle r="11" opacity=".13"/><circle r="5"/>
+    </g>
+  </defs>
+
+  <g class="ink">
+    <g class="guide">
+      <path d="M15 90H61M263 90H367M592 90H709M892 90H945" stroke-dasharray="2 6"/>
+      <path d="M15 85V95M10 90H20M945 85V95M940 90H950M321 85V95M316 90H326M639 85V95M634 90H644"/>
+    </g>
+
+    <!-- Independent implementation and review -->
+    <path d="M97 45C117 5 207 5 227 45m-12-4 12 4 1-12M227 135C207 175 117 175 97 135m12 4-12-4-1 12"/>
+    <use href="#cube" x="97" y="90"/>
+    <use href="#cube" x="227" y="90"/>
+    <path d="M133 90h16m26 0h16" opacity=".65"/>
+    <path class="accent" d="M162 77 175 90 162 103 149 90Z" fill="var(--accent)" fill-opacity=".08"/>
+    <path class="accent" d="m156 90 4 4 8-9" stroke-width="2.3"/>
+
+    <!-- A tiled device and a measurement -->
+    <g transform="translate(423 90)">
+      <use href="#pins"/><use href="#pins" transform="rotate(90)"/>
+      <use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+      <rect x="-46" y="-46" width="92" height="92" rx="4" class="paper"/>
+      <rect x="-37" y="-37" width="74" height="74" fill="currentColor" fill-opacity=".05"/>
+      <g stroke-width="1.35">
+        <use href="#cells" y="-31"/><use href="#cells" y="-15"/>
+        <use href="#cells" y="1"/><use href="#cells" y="17"/>
+      </g>
+      <path class="lanes" d="M-31-31h13v13h-13zM-15-15h13v13h-13zM1 1h13v13H1zM17 17h13v13H17z" fill="var(--accent)" stroke="none" opacity=".32"/>
+    </g>
+    <path d="M479 90H510m-7-5 7 5-7 5"/>
+    <g transform="translate(551 90)">
+      <path d="M-8-49H8M0-49v8m29 12 6-6m-3-3 6 6"/>
+      <circle r="41" class="paper"/>
+      <use href="#three"/><use href="#three" transform="rotate(90)"/>
+      <use href="#three" transform="rotate(180)"/><use href="#three" transform="rotate(270)"/>
+    </g>
+    <path d="M545 96 571 70" class="accent hand" stroke-width="2.6"/>
+    <circle cx="551" cy="90" r="4.5" class="signal"/>
+
+    <!-- A program placed on a layered accelerator fabric -->
+    <g stroke-dasharray="3 4" opacity=".7">
+      <path d="M709 54V120M891 54V120M800 14V80M755 34V100M845 34V100"/>
+    </g>
+    <use href="#fabric" x="800" y="120"/>
+    <use href="#fabric" x="800" y="87"/>
+    <use href="#fabric" x="800" y="54"/>
+    <path d="M709 54V120M891 54V120M800 94V160M755 74V140M845 74V140" opacity=".6" stroke-dasharray="3 4"/>
+    <path class="accent route" d="M732 64 777 44 800 54 823 44 868 64M777 44 800 34 823 44" stroke-width="2.5"/>
+    <use href="#junction" x="732" y="64"/><use href="#junction" x="777" y="44"/>
+    <use href="#junction" x="800" y="34"/><use href="#junction" x="800" y="54"/>
+    <use href="#junction" x="823" y="44"/><use href="#junction" x="868" y="64"/>
+  </g>
+
+  <g class="moving">
+    <g>
+      <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear"
+        keyPoints="0;.071;.1738;.2354;.3382;.3777;.3976;.3976;.5379;.6392;.6604;.7336;.8137;.963;1"
+        keyTimes="0;.05;.13;.17;.25;.28;.30;.34;.41;.51;.54;.64;.70;.93;1"
+        path="M15 90H61L97 45C117 5 207 5 227 45V135C207 175 117 175 97 135L133 90H367L398 65 446 113 479 90H510Q551 152 592 90H709L732 64 777 44 800 54 823 44 868 64 891 90H945"/>
+      <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.025;.945;.975;1"/>
+      <use href="#bead"/>
+    </g>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="currentColor" text-anchor="middle">
+    <text x="162" y="201">Review</text>
+    <text x="480" y="201">Measure</text>
+    <text x="800" y="201">Simulate</text>
+  </g>
+</svg>
